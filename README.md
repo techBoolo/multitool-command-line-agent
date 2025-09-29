@@ -61,4 +61,7 @@ python main.py "What is the square root of 144?"
 
 # Ask to count letters
 python main.py "How many letters are in the word 'extraordinary'?"
+
+# Search from wikipedia
+python main.py "what is langchain?"
 ```
