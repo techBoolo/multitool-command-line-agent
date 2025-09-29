@@ -60,6 +60,27 @@ def count_letters_in_word(word: str) -> int:
   """
   return len(word)
 
+@tool
+def search_wikipedia(query: str) -> str:
+  """Searches Wikipedia for a given query and returns a summary of the article.
+
+  Args:
+      query: The topic to search for on Wikipedia.
+
+  Returns:
+      A 2-sentence summary of the Wikipedia article, or an error message if not found.
+  """
+  try:
+    # Limit summary to 2 sentences to keep the context concise for the LLM
+    return wikipedia.summary(query, sentences=2)
+  except wikipedia.exceptions.PageError:
+    return f"Error: Could not find a Wikipedia page for '{query}'."
+  except wikipedia.exceptions.DisambiguationError as e:
+    # Provide suggestions if the query is ambiguous
+    return f"Error: '{query}' is ambiguous. Try one of these: {', '.join(e.options[:3])}"
+  except Exception as e:
+    return f"An unexpected error occurred while searching Wikipedia: {e}"
+      
 
 def main(user_query: str) -> None:
     """
@@ -79,6 +100,7 @@ def main(user_query: str) -> None:
         get_current_time,
         calculate_square_root,
         count_letters_in_word,
+        search_wikipedia,
     ]
     
     # 3. Create the agent
